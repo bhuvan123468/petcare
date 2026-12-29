@@ -18,8 +18,10 @@ const html = template.slice(template.indexOf('<!DOCTYPE'))
       <strong>INTERACTIVE DEMO</strong>
       <h1>We provide the best care for your pets</h1>
       <p>Choose a demo account to book a visit and explore the customer, staff and admin views. Use sample details only. Changes stay in this tab.</p>
-      <a class="btn" href="#book-standard">Book a visit</a>
-      <a class="secondary" href="#visits">View appointments</a>
+      <div class="home-actions">
+        <a class="btn" href="#book-standard">Book a visit</a>
+        <a class="btn" href="#visits">View appointments</a>
+      </div>
     </div>`)
   .replace(/<section class="fun-fact">[\s\S]*?<\/section>/,'')
   .replace('action="feedback.php" method="POST"','method="dialog"')
