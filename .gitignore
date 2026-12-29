@@ -1,0 +1,17 @@
+/config.local.php
+.env
+.env.*
+*.sql
+!schema.sql
+*.log
+*.bak
+*.zip
+*.sqlite*
+*.pem
+*.key
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+/vendor/
+/node_modules/
