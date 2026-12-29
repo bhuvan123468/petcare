@@ -2,7 +2,7 @@
 
 **[Live demo](https://pawsome-care-gamma.vercel.app/)** · [Try a booking](https://pawsome-care-gamma.vercel.app/#book-standard) · [Explore the admin dashboard](https://pawsome-care-gamma.vercel.app/#admin)
 
-Try a sample booking and switch between customer, staff and admin views without signing in. The Vercel demo keeps changes in your browser tab. To test authentication and database storage, [run the full PHP app locally](#run-locally).
+Select **Try demo account** to explore customer, staff and admin views, or create a temporary customer profile. Login is simulated and requires no password. The Vercel demo keeps changes in your browser tab. To test authentication and database storage, [run the full PHP app locally](#run-locally).
 
 **Pet care booking and staff management built with PHP and MariaDB**
 

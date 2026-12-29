@@ -17,7 +17,7 @@ const html = template.slice(template.indexOf('<!DOCTYPE'))
     <div class="home-text">
       <strong>INTERACTIVE DEMO</strong>
       <h1>We provide the best care for your pets</h1>
-      <p>Try booking a visit, then see how it appears for the customer, assigned staff and administrator. Use sample details only. Changes stay in this tab.</p>
+      <p>Choose a demo account to book a visit and explore the customer, staff and admin views. Use sample details only. Changes stay in this tab.</p>
       <a class="btn" href="#book-standard">Book a visit</a>
       <a class="secondary" href="#visits">View appointments</a>
     </div>`)
