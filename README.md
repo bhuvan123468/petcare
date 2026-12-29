@@ -1,48 +1,62 @@
 # Pawsome Care
 
-A PHP 8 and MariaDB pet-care booking site for customers, staff and administrators. Requires PDO MySQL. Tested with XAMPP PHP 8.0.30 and MariaDB 10.4.32.
+**Pet care booking and staff management built with PHP and MariaDB**
 
-## Fresh local installation
+Pawsome Care takes a customer from choosing a service plan to managing a booked appointment. Customers can reschedule visits, staff can review their assignments, and administrators can manage the team and track ratings.
 
-1. Put this repository in an unused folder under C:\xampp\htdocs, for example starter-petcare-test. Start Apache and MySQL in XAMPP.
-2. In phpMyAdmin create an empty database such as petcare_test using utf8mb4. Select it and import schema.sql. No customer records or logins are included.
-3. Copy config.example.php to config.local.php. Set database to petcare_test and enter the local database connection details. The default without an override is petcare on port 3306 with the XAMPP local root account and a blank password. Use a separate database user outside local development.
-4. In PowerShell from the repository folder run `C:\xampp\php\php.exe manage.php create-admin`. The password prompt is visible, so use a private terminal.
-5. Open [the test installation](http://localhost/starter-petcare-test/index.php). Choose Admin login, then Add staff. At least one staff member is needed to book. Log out and create a customer account.
-6. For a folder named starter-petcare the [home page](http://localhost/starter-petcare/index.php) uses the original URL. Keep local database settings out of commits.
+![Pawsome Care homepage with the service introduction and contact button](docs/screenshots/home.png)
 
-## Existing XAMPP installation
+[Local setup](docs/setup.md#fresh-local-installation) · [Form flows](docs/setup.md#form-destinations) · [Database schema](schema.sql) · [Manual test guide](docs/setup.md#quick-verification)
 
-Back up the original PHP files and database first. Use a separate database copy to test upgrades. Do not import schema.sql over existing tables. Point config.local.php at the copy and run the following command from the new repository.
+## Product walkthrough
 
-```powershell
-C:\xampp\php\php.exe manage.php migrate-passwords
-```
+| Customer booking | Admin dashboard |
+| :--- | :--- |
+| ![Booking form with Premium selected](docs/screenshots/booking.png) | ![Admin dashboard showing staff ratings and three appointments](docs/screenshots/admin.png) |
+| The selected plan carries through registration and login. Customers choose a date and payment method and can add care instructions. | Administrators manage staff, book visits for existing customers and review individual and average staff ratings. |
 
-This widens password columns and hashes unrecognized plain-text values in users, admins and staff. It skips recognized PHP hashes. The earlier login handlers cannot use migrated passwords. Keep the old code on the original database until the new installation has been tested. Check that staff emails are unique and use numeric staff IDs if the older table requires them. The schema supplied here is for new installations, not an export of live data.
+### Managing a visit
 
-## Form destinations
+![Customer appointment history showing three pets, visit dates and prices](docs/screenshots/appointments.png)
 
-| Start | Handler | Result |
-| --- | --- | --- |
-| Menu → Login | auth.php | Choose customer, staff or admin |
-| Customer registration | user.php?signup | Create account and return to login |
-| Customer login | user.php | Return to the requested booking, appointments, rating or settings page, otherwise home |
-| Pricing → Book Now | appointment_form.php?plan=basic, standard or premium | Preserve selection through login, assign available staff at random and open appointments.php |
-| My appointments | appointments.php | Edit or cancel a single customer appointment by ID |
-| Rate staff | rate_staff.php | Record a 1–5 rating for the admin dashboard |
-| Contact | feedback.php | Store feedback and return to index.php#contact |
-| Staff login | staff_login.php | View, update and cancel assigned appointments |
-| Admin login | admin_login.php → dashboard.php | Manage staff and customer appointments, view ratings |
-| Account settings | delete_account.php | Confirm password and delete an account without linked appointments or ratings |
-| Log out | logout.php | Clear session and return home |
+Customers expand a booking to change its details or cancel it. Staff see only visits assigned to them. Each booking has its own ID, so two visits for the same pet can be edited independently.
 
-Shared logic lives in bootstrap.php, account.php, bookings.php and nav.php. Plans cost ₹1,000, ₹2,000 and ₹3,500. Payment method is recorded only. There is no payment gateway, email delivery or staff scheduling calendar.
+*All screenshots use sample data from a local installation.*
 
-## Before publishing
+## Engineering decisions
 
-Review the public contact details and credits in index.php. Keep database exports, local configuration and backups private. The repository contains only the PHP site and its assets. Earlier HTML mockups and duplicate login handlers are excluded.
+| Area | Implementation |
+| --- | --- |
+| Access control | PHP sessions identify the signed-in role. Database queries restrict customer and staff changes to the relevant appointments. |
+| Pricing | A shared PHP plan list drives the homepage and booking form. The server recalculates the price when a plan changes. |
+| Data integrity | The [six-table schema](schema.sql) links appointments and ratings to customers and staff through foreign keys. |
+| Authentication and forms | PHP password hashing, prepared PDO statements, CSRF tokens and escaped HTML output protect form workflows. |
+| Frontend | Server-rendered HTML, CSS and vanilla JavaScript share navigation across the public site and account pages. |
 
-## Quick verification
+## Run locally
 
-Use a disposable database. Send feedback, create staff as admin, then sign out. Choose Premium as a guest, register and log in. Verify the selected plan and create two identical appointments. Edit one to Standard and check that only its price changes to ₹2,000. Submit a rating, log out and log in as the assigned staff member. Cancel one record and verify the other remains. Check the rating on the admin dashboard.
+Requires PHP 8 with PDO MySQL and MariaDB. Tested on XAMPP with PHP 8.0.30 and MariaDB 10.4.32.
+
+1. Clone the repository and enter the project folder.
+
+   ```bash
+   git clone https://github.com/bhuvan123468/petcare.git
+   cd petcare
+   ```
+
+2. Start MariaDB, create an empty database and import [schema.sql](schema.sql).
+3. Copy [config.example.php](config.example.php) to `config.local.php` and set your database connection details.
+4. Create an administrator and start the local PHP server.
+
+   ```bash
+   php manage.php create-admin
+   php -S 127.0.0.1:8000
+   ```
+
+5. Open [Pawsome Care](http://127.0.0.1:8000), sign in as the administrator and add a staff member. Log out and register as a customer to try booking.
+
+For XAMPP installation, existing account migration and verification steps, see the [setup guide](docs/setup.md).
+
+## Project scope
+
+The app records a preferred payment method without processing payments. It assigns a staff member at random and does not check calendar availability. Contact messages are stored in MariaDB.
