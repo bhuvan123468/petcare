@@ -62,7 +62,7 @@ function list(view) {
   }
   const items = visits.filter(v=>visibleVisit(v));
   const summary = document.createElement('p');
-  summary.textContent = (view==='staff'?team[0]+' · ':'') + items.length + ' visits';
+  summary.textContent = (view==='staff'?team[0]+' · ':'') + items.length + (items.length === 1 ? ' visit' : ' visits');
   if (view==='admin') summary.textContent += ' · '+team.length+' staff · ₹'+items.reduce((n,v)=>n+plans[v.plan],0)+' booked';
   content.append(summary);
   for (const visit of items) {
